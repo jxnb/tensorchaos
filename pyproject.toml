@@ -1,0 +1,44 @@
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "tensorchaos"
+module-root = ""
+
+[project]
+name = "tensorchaos"
+version = "0.1.0"
+description = "A library for deep, scalable expansions of orthogonal polynomials (polynomial chaos expansions) based on tractable circuits."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.3.5",
+    "scipy>=1.17.1",
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+    "tqdm>=4.66.5",
+]
+
+authors = [
+    {name = "Johannes Exenberger"}
+]
+
+[project.optional-dependencies]
+tutorials = [
+    "ipykernel>=7.2.0",
+    "notebook>=7.5.5",
+    "scikit-learn>=1.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+]
+
