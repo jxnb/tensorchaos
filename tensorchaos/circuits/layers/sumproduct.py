@@ -80,9 +80,7 @@ class SumProductLayer(CircuitLayer):
         """
         with torch.no_grad():
             if self.pad:
-                x_cov = torch.cat(
-                    [x_cov, torch.ones(*x_cov.shape[:4], 1, device=x_cov.device)], dim=-1
-                )
+                x_cov = F.pad(x_cov, (0, 1), value=0)
 
             # cov(f_i, f_j), cov(g_k, g_l)
             left_child_cov, right_child_cov = self._get_left_right_children(x_cov)
