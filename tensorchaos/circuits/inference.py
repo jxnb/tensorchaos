@@ -266,7 +266,7 @@ def sobol_indices_first_order(
         indices = indices.reshape(1, -1)
 
     total_var = torch.sum(covariance(circuit, mode=mode))
-    sobol_indices = torch.zeros(len(indices)).to(device)
+    sobol_indices = total_var.new_zeros(len(indices))
 
     for i, idx in enumerate(indices):
         var_E_cond_Xi = torch.sum(
